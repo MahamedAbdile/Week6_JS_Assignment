@@ -21,10 +21,13 @@ const movies = [
     { title: "The Intern", genre: "Comedy", rating: 7.4, rented: false }
   ];
   
-  /*
+ 
   
-  Task 1: Movie Titles and Ratings 🎥 (`.map`)
+  // Task 1: Movie Titles and Ratings 🎥 (`.map`)
+
+
   
+  /* 
   Your manager asks you to display a list of all movie titles and their ratings 
   for a promotional email campaign.
   
@@ -45,11 +48,18 @@ const movies = [
   */
   
   // ✍️ Solve it here ✍️
+ 
+  const  movieList = movies.map((film) =>{
+    return `${film.title} - Rating: ${film.rating}/10`;
+  });
+
+  console.log(movieList);
   
-  
-  /*
-  Task 2: Find Highly Rated Movies 🌟 (`.filter`)
-  
+  // Task 2: Find Highly Rated Movies 🌟 (`.filter`)
+
+ 
+
+ /* 
   Your customers have requested a list of **highly rated movies** 
   (movies with a rating of 8.0 or higher).
   
@@ -66,6 +76,9 @@ const movies = [
   */
   
   // ✍️ Solve it here ✍️
+const ratedMovies = movies.filter((filtered) => filtered.rating >= 8.0
 
+  );
+  console.log(ratedMovies);
 
  

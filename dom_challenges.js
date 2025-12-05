@@ -158,29 +158,60 @@ export function displayArticles(category, featuredArticle = null) {
   const article = featuredArticle || articles[0];
 
   // 1. Clear previous content
+  newsContainer.innerHTML = "";
 
   // 2. Create container elements
 
+  const featuredWrapper = document.createElement("div");
+  featuredWrapper.classList.add("featured-article");
+
+
+  const articleEl = document.createElement("article");
+  articleEl.classList.add("news-card", "featured");
 
   // 3. Create article element
-
+ const img = document.createElement("img");
+  img.classList.add("news-image");
+  img.src = article.image;
+  img.alt = article.title
   // 4. Create and setup image
+    const contentDiv = document.createElement("div");
+    contentDiv.classList.add("news-content");
 
   // 5. Create content container
-
+  const labelSpan = document.createElement("span");
+  labelSpan.classList.add("featured-label");
+  labelSpan.textContent = "Featured Story";
   // 6. Create featured label
-
+ const titleEl = document.createElement("h2");
+  titleEl.classList.add("news-title");
+  titleEl.textContent = article.title
   // 7. Create title
-
+const dateDiv = document.createElement("div");
+  dateDiv.classList.add("news-date");
+  dateDiv.textContent = article.date;
   // 8. Create date
-
+ const excerptP = document.createElement("p");
+  excerptP.classList.add("news-excerpt");
+  excerptP.textContent = article.excerpt;
   // 9. Create excerpt
-
+const tagSpan = document.createElement("span");
+  tagSpan.classList.add("tag");
+  tagSpan.textContent = article.tag;
   // 10. Create tag
+  contentDiv.appendChild(labelSpan);
+  contentDiv.appendChild(titleEl);
+  contentDiv.appendChild(dateDiv);
+  contentDiv.appendChild(excerptP);
+  contentDiv.appendChild(tagSpan);
 
+  articleEl.appendChild(img);
+  articleEl.appendChild(contentDiv);
+
+  featuredWrapper.appendChild(articleEl);
 
   // 11. Assemble the elements
- 
+  newsContainer.appendChild(featuredWrapper)
 
   // 12. Append the article container to the news container
 
